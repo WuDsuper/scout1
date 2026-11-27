@@ -83,7 +83,7 @@ td{padding:10px 14px;border-bottom:2px solid var(--line);vertical-align:top}
 :root[data-theme=dark] .vinfo a.out{color:#8FB0FF}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;align-items:center}
 .tools input{font:16px 'Sarabun';padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:min(320px,100%)}
-.tools button{font:15px 'Mitr';border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tools button,#dchips button{font:15px 'Mitr';border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--c);color:var(--t,#fff)}
 .empty{color:var(--soft);display:none;padding:12px}
 .gintro{color:var(--soft);margin:-4px 0 16px;max-width:70ch}
@@ -114,6 +114,31 @@ td{padding:10px 14px;border-bottom:2px solid var(--line);vertical-align:top}
 .gtools{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
 .gmsg{font-size:14px;color:var(--soft)}
 @media(max-width:820px){.game{grid-template-columns:1fr}}
+.ptitle{font-size:clamp(26px,3.4vw,40px);margin-bottom:8px}
+#t-ppt{--c:#0891B2}
+.ptools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;align-items:center}
+.ptools input{font:16px 'Sarabun';padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:min(320px,100%)}
+.ptools #dchips{display:flex;flex-wrap:wrap;gap:8px}
+#dchips button[aria-pressed=true]{background:var(--c);color:#fff}
+.doclib{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
+.dlist{max-height:720px;overflow-y:auto;border:2px solid var(--line);border-radius:18px;padding:8px;background:var(--card)}
+.dgrp{font-family:'Mitr';font-size:15px;color:var(--soft);padding:12px 10px 4px;position:sticky;top:-8px;background:var(--card);z-index:1}
+.dbtn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer;min-height:48px}
+.dbtn:hover{background:light-dark(#E6F7FB,#1F3446)}
+.dbtn[aria-current=true]{background:light-dark(#D8F2F8,#173847);border-color:#0891B2}
+.dbtn:focus-visible,.dnav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dt{font-size:15px;line-height:1.35}
+.tag{font:500 12px 'Mitr';color:#fff;border-radius:8px;padding:3px 8px;white-space:nowrap;background:var(--tc)}
+.dview{position:sticky;top:84px;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.dhead{display:flex;gap:12px;align-items:center;padding:14px 18px}
+.dhead h3{font-size:20px}
+.dbadge{font:500 13px 'Mitr';color:#fff;border-radius:8px;padding:4px 10px;white-space:nowrap;background:var(--tc,#0891B2)}
+.dframe{position:relative;aspect-ratio:16/10;background:#202124}
+.dframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dview:fullscreen{border-radius:0;border:0;position:static;width:100vw;height:100vh}
+.dview:fullscreen .dframe{flex:1;aspect-ratio:auto}
+.dview:fullscreen .dnav{padding:8px 18px}
+@media(max-width:820px){.doclib{grid-template-columns:1fr}.dview{position:static;order:-1}.dlist{max-height:460px}}
 @media(prefers-reduced-motion:reduce){.gres li.new{animation:none}}
 .player{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
 .plist{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow-y:auto;padding:6px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
@@ -179,6 +204,13 @@ footer{background:#1D4ED8;color:#E3EAFF;text-align:center;padding:36px 16px 28px
 <div class="note-embed" id="embedNote" hidden><p>หน้าต่างพรีวิวนี้ไม่อนุญาตให้ฝังวีดิทัศน์จากเว็บไซต์อื่น วีดิทัศน์จะเล่นในหน้าได้เมื่อนำไฟล์ HTML นี้ไปเผยแพร่บนเว็บไซต์ของหน่วยงาน</p></div>
 <main class="wrap" style="padding-bottom:8px">
 <div id="subjects"></div>
+<section class="band" id="t-ppt">
+<h2 class="ptitle">คลังสื่อนำเสนอ คู่มือ PPT และใบกิจกรรม</h2>
+<p class="gintro">คู่มือดำเนินโครงการจากสำนักงานลูกเสือแห่งชาติ และสื่อของหลักสูตรลูกเสือจิตอาสาพระราชทานจากโฟลเดอร์ Google Drive เลือกเรื่องทางซ้ายเพื่อแสดงทางขวาและนำเสนอได้ทันที หรือกดขยายเต็มจอ</p>
+<div class="ptools"><input id="dq" type="search" placeholder="ค้นหาชื่อสื่อ" aria-label="ค้นหาชื่อสื่อ"><span id="dchips"></span></div>
+<div class="doclib"><div class="dlist" id="dlist"></div>
+<div class="dview" id="dview"><div class="dhead"><span class="dbadge" id="dbadge"></span><h3 id="dtitle"></h3></div><div class="dframe"><iframe id="dfr" title="สื่อนำเสนอ" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="pnav dnav"><button type="button" id="dfull">ขยายเต็มจอ</button><button type="button" id="dprev">เรื่องก่อนหน้า</button><button type="button" id="dnext">เรื่องถัดไป</button></div></div></div>
+</section>
 </main>
 <footer><div class="credit"><span class="ck">จัดทำโดย</span><b>นายสรวิศ จันพุ่ม</b><span>ศึกษานิเทศก์ วุฒิทางลูกเสือ A.L.T.</span><span>เจ้าหน้าที่ลูกเสือประจำสำนักงานจังหวัดนครศรีธรรมราช</span></div><p class="fsub">สื่อประกอบการบรรยาย รายวิชาย่อยที่ 2.1.1 หลักสูตรลูกเสือจิตอาสาพระราชทาน เนื้อหาเรียบเรียงจากเอกสารหลักสูตร</p></footer>
 <script>
@@ -205,7 +237,7 @@ const card=i=>{const v=songs[i];
 return `<article class="vid" data-title="${esc(v[0]+' '+v[1])}" data-royal="${v[1].includes('พระราชนิพนธ์')?1:0}"><div class="screen"><iframe width="560" height="315" src="${esc(src(v))}" title="${esc(v[0])}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><div class="vinfo"><h4><span class="sno" style="--g:${grads[i%grads.length]}">${String(i+1).padStart(2,'0')}</span>${esc(v[0])}</h4><span class="meta">${esc(v[1])} ความยาว ${v[2]} นาที</span></div></article>`};
 const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const steps=a=>`<ol class="steps">${a.map(s=>s[0]==="P"?`<li style="display:block"><span class="part">${esc(s[1])}</span></li>`:`<li><span class="n">${s[0]}</span><div><h4>${esc(s[1])}</h4>${s[2]?`<p>${esc(s[2])}</p>`:''}</div></li>`).join('')}</ol>`;
-document.getElementById('nav').innerHTML=[['t-obj','วัตถุประสงค์'],['t-steps','ขั้นตอนการจัดกิจกรรม'],['t-mission','ภารกิจ 4 ครั้ง'],['t-game','เกมสุ่มวงล้อ'],['t-lib','คลังบทเพลง 23 เพลง'],['t-eval','สื่อและการประเมินผล']].map((x,k)=>`<a href="#${x[0]}" style="--c:${['#E23744','#1D4ED8','#0E9F6E','#7C3AED','#EA580C','#DB2777'][k]}">${x[1]}</a>`).join('');
+document.getElementById('nav').innerHTML=[['t-obj','วัตถุประสงค์'],['t-steps','ขั้นตอนการจัดกิจกรรม'],['t-mission','ภารกิจ 4 ครั้ง'],['t-game','เกมสุ่มวงล้อ'],['t-lib','คลังบทเพลง 23 เพลง'],['t-eval','สื่อและการประเมินผล'],['t-ppt','สื่อนำเสนอ PPT']].map((x,k)=>`<a href="#${x[0]}" style="--c:${['#E23744','#1D4ED8','#0E9F6E','#7C3AED','#EA580C','#DB2777','#0891B2'][k]}">${x[1]}</a>`).join('');
 document.getElementById('subjects').innerHTML=S.map((s,i)=>`<section class="subj" id="s${i+1}" style="${vars(s)}">
 <div class="shead"><span class="code">${s.code}</span><h2>${esc(s.title)}</h2><span class="chip">${s.time} นาที</span></div>
 <div class="sbody">
@@ -259,6 +291,30 @@ document.getElementById('gcopy').addEventListener('click',()=>{const txt=results
 navigator.clipboard.writeText(txt).then(()=>m.textContent='คัดลอกแล้ว',()=>m.textContent='คัดลอกไม่ได้ในหน้าต่างนี้')});
 if(document.fonts)document.fonts.ready.then(drawWheel);
 startGame();
+const DOCS=[["คู่มือ","manual","คู่มือดำเนินโครงการลูกเสือจิตอาสาพระราชทาน","https://www.scoutthailand.org/file-upload/pdf20260406123131-35A70.pdf","u"],["1.1", "ppt", "บทเพลงแห่งความภาคภูมิใจ (17ต.ค.64)", "1QAS5qUGhmc_eLHWc9Xu7GswJ5qyQSJCK", "d"], ["1.1", "act", "บทเพลงแห่งความภาคภูมิใจ", "1ivf1S4uC6W4n695FwfwAOgi8rH4jbZA90gPPsh4kr00", "g"], ["1.1", "doc", "บทเพลงแห่งความภาคภูมิใจ", "1-nxL5cOXN4fiZ5V6D9qoqPQsKtkmuvO_", "d"], ["1.2", "ppt", "การปกครอง โดย ผอ.เลิศฤทธิ์", "1n4-yROaYXCrwYRSxt3RiOrC8iVs8M-cT", "d"], ["1.2", "ppt", "การปกครอง โดย รองวีระชัย", "1mpkZ4RBb5s_BEBmVrR2lP5FHLNU3i8Dd", "d"], ["1.2", "act", "การปกครอง (หมู่)", "1mbIMQyMHuYLFVePz45k6sROs0yy2s6ZE", "d"], ["1.2", "act", "การปกครอง (หมู่) ฉบับปรับใหม่", "1t-Fj4_RZhaanbYKYRaVaooQRdbI11Lcl", "d"], ["1.2", "work", "การปกครอง ใบงานประกอบ PPT", "1GZsArP4ILNJa1azeryrV9u2q0VqMEOyn", "d"], ["1.2", "doc", "การปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข", "1IWHi3xheHMTRxnf-A5_2V6FEMxtFelu9", "d"], ["1.3", "ppt", "การสร้างจิตสำนึกความเป็นพลเมือง โดย รองวีระชัย", "1n6cfKd3n3JFS8VxbX68pkGWQVyHKugit", "d"], ["1.3", "act", "การสร้างจิตสำนึกความเป็นพลเมือง (หมู่)", "1n7es4rJSA8jYqbuMDOYJejBYDLf3XWh8", "d"], ["1.3", "work", "การสร้างจิตสำนึกความเป็นพลเมือง ใบงานประกอบ PPT", "1GRQirojoleCk9WHTDhay02IKdBcp6sS7", "d"], ["1.3", "doc", "การสร้างจิตสำนึกความเป็นพลเมือง", "1TuNh4cOuAhpiO4acxrVLs6CItmC76tB_", "d"], ["1.4", "ppt", "หลักการและวิธีการโครงการจิตอาสา (24ก.ค.66)", "1NtmxYOOvtD_pM7KfWw5D8BNR1Xwzy7Lf", "d"], ["1.4", "ppt", "หลักการและวิธีการโครงการจิตอาสา (ฉบับมิ.ย.66)", "1Hzzv8ObYNK5h7Pbv9wpQHfwMmLNwZxUp", "d"], ["1.4", "work", "หลักการและวิธีการโครงการจิตอาสา ใบงานประกอบ PPT", "1Ob-5YgQXuAkyaOLrZzTxSCNmKmuOst3w", "d"], ["1.4", "doc", "หลักการและวิธีการโครงการจิตอาสาพระราชทานตามแนวพระราชดำริ", "1mAcHAVP1TRWC7JZTM5YepzjG9kcpYCP1", "d"], ["1.5", "ppt", "เกษตรทฤษฎีใหม่ โคก หนอง นา (1ธ.ค.64) โดย รองวีระชัย", "1l1CICZsNwZ83rBUU5ll4w4JdtwN9ryqN", "d"], ["1.5", "act", "เกษตรทฤษฎีใหม่ (หมู่)", "1lR3k1jJ_8bke3GZxEjyinHNsEU5Uk5KH", "d"], ["1.5", "work", "เกษตรทฤษฎีใหม่ โคก หนอง นา ใบงานประกอบ PPT", "1GUNFHUMp845-aUIe4u2gD_3Fmyvr05DI", "d"], ["1.5", "doc", "เกษตรทฤษฎีใหม่โคก หนอง นา", "1Pj4A9jwXCn-p8_-xc3H_MGK76l0gcGS2", "d"], ["1.6", "act", "1.60 ทักษะพื้นฐานของลูกเสือ (บทบาทลูกเสือ)", "1pkIP2Pgru3eEbZTy0GSvI4aEfYR_-BlU", "d"], ["1.6", "act", "1.60 ทักษะพื้นฐานของลูกเสือ (ใบงาน)", "1qD0VMEmaJ6rqcil4THrDyzdgvn57acbf", "d"], ["1.6", "act", "1.61 การปฐมพยาบาลผู้ได้รับบาดเจ็บ", "1oMLsYB5sgW-rraSUybj3P9IUvsYNV2_G", "d"], ["1.6", "act", "1.62 การประเมินสถานการณ์และการบาดเจ็บ", "1U-_loWZ1YhwhJy4J4EGH8wNA1-hiOENQ", "d"], ["1.6", "act", "1.62 การประเมินสถานการณ์และการบาดเจ็บ (ฉบับเดิม)", "1odIcq6HPoHQFHNb1I86FOsIkq6aYA_Wz", "d"], ["1.6", "act", "1.63 การกดนวดหัวใจเพื่อฟื้นคืนชีพ", "1oeN8jhxYyBExj-qvfXh3Cf-zBa4Q8rW3", "d"], ["1.6", "act", "1.64 กระดูกขาหักและการดาม", "1ojrUWN4waNDyZOEpNTB0dmrj1GEkjnSI", "d"], ["1.6", "act", "1.65 การเคลื่อนย้ายผู้ประสบเหตุ", "1owWzMOgUDI0TYw7qIL0xMjULbftY1soY", "d"], ["1.6", "act", "ทักษะพื้นฐานของลูกเสือ (ใบงาน)", "1pxWRfcnLsDsj0gvO1j3NL9tGGc2ghYGV", "d"], ["1.6", "doc", "ทักษะพื้นฐานของลูกเสือจิตอาสาพระราชทาน", "12VgqT_12Fsi2mWh15MJ1OLSONyY_JWtn", "d"], ["1.7", "doc", "ลูกเสือจิตอาสาพระราชทานกับการพัฒนาชุมชน", "1azPm_F2mshM4-pUG9rTFN7PFbmN7Cg54", "d"], ["1.8", "ppt", "ลูกเสือกับการประชาสัมพันธ์ (15ธ.ค.64) โดย รองวีระชัย", "1mqr4K4sWIbYJtjfLAs087Ns3xjzgulmU", "d"], ["1.8", "ppt", "ลูกเสือกับการประชาสัมพันธ์ โดย ธีรศักดิ์", "1CVlGFqTPCisHKpeSm3SEV8B8QBY8ivxB", "d"], ["1.8", "act", "ลูกเสือกับการประชาสัมพันธ์ (หมู่)", "1mQ-BmJ4Uu6PfwDMM8SAdeg2pK2ijLwpC", "d"], ["1.8", "work", "ลูกเสือกับการประชาสัมพันธ์ ใบงานประกอบ PPT", "1GTkaODYy8LAWtAyXI0k6nsfvj11aFsaK", "d"], ["1.8", "doc", "ลูกเสือจิตอาสาพระราชทานกับการประชาสัมพันธ์", "1J-HLzB85Z1HM63bUi1S0zz5tjyJ3uRI_", "d"], ["1.9", "ppt", "การวางแผนและดำเนินงาน", "1PQW45rEOZPyYpKem4goocEhwR8Q9udJx", "d"], ["1.9", "doc", "การดำเนินงานกิจกรรมลูกเสือจิตอาสา", "1RzEyp18KzxWuOOQvyjl9GrNch0Pe-_4A", "d"], ["1.1-1.9", "act", "ใบกิจกรรม (รายบุคคล)", "1tg_5YsTyUHlujxjzQUZxKO8T_Tywl3uP", "d"], ["2.1", "ppt", "รายวิชาที่ 2.1", "11CMEeCKcoZmtJhNcStiWfQsTFTvWhtdg", "d"], ["2.2", "ppt", "บทบาทหน้าที่ผู้บังคับบัญชา", "1PJKY-zcEuZbwfuyXDJuwAFcQahDGrOv3", "d"], ["2.3", "ppt", "ลูกเสือกับการพัฒนาชุมชน", "1RG7SsvH5wZwlA1h3vaNP1w06tKxxumqf", "d"], ["2.3", "ppt", "วางแผนดำเนินงานลูกเสือในโรงเรียน (ผู้กำกับ)", "1Fuyys9i0rsEH4x_ye5QJeg7XgxRTZbjP", "d"], ["2.3", "ppt", "เกษตรทฤษฎีใหม่ โคก หนอง นา", "1R9xpj0Y0jXHyLIk_2uLsXF4tQ_ARSv67", "d"], ["3.1", "ppt", "การประยุกต์ใช้ทักษะลูกเสือ (24ก.ค.66)", "1PJgZqSC5e25vztziZcF68AJp3CPBSb_R", "d"], ["3.2", "ppt", "การเป็นวิทยากรและการสื่อสาร", "1PPPPvKvjKHl8rf496t8o3h5oShMF09FR", "d"]];
+const TYP={manual:["คู่มือ","#B45309"],ppt:["PPT นำเสนอ","#E23744"],act:["ใบกิจกรรม","#16A34A"],work:["ใบงานประกอบ PPT","#7C3AED"],doc:["เอกสารรายวิชา","#1D4ED8"]};
+const GRP={"คู่มือ":"คู่มือหลักสูตร","1.1":"บทเพลงแห่งความภาคภูมิใจในความเป็นไทย","1.2":"การปกครองในระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข","1.3":"การสร้างจิตสำนึกความเป็นพลเมือง","1.4":"หลักการและวิธีการโครงการจิตอาสาพระราชทาน","1.5":"เกษตรทฤษฎีใหม่ โคก หนอง นา","1.6":"ทักษะพื้นฐานของลูกเสือจิตอาสาพระราชทาน","1.7":"ลูกเสือจิตอาสาพระราชทานกับการพัฒนาชุมชน","1.8":"ลูกเสือจิตอาสาพระราชทานกับการประชาสัมพันธ์","1.9":"การดำเนินงานกิจกรรมลูกเสือจิตอาสา","1.1-1.9":"ใบกิจกรรมรวมรายบุคคล","2.1":"รายวิชาที่ 2.1","2.2":"บทบาทหน้าที่ผู้บังคับบัญชา","2.3":"การวางแผนและการพัฒนาชุมชน","3.1":"การประยุกต์ใช้ทักษะลูกเสือ","3.2":"การเป็นวิทยากรและการสื่อสาร"};
+let dmode="all",dcur=0;
+const durl=d=>d[4]==="u"?`https://docs.google.com/viewer?url=${encodeURIComponent(d[3])}&embedded=true`:d[4]==="g"?`https://docs.google.com/document/d/${d[3]}/preview`:`https://drive.google.com/file/d/${d[3]}/preview`;
+document.getElementById('dchips').innerHTML=[["all","ทั้งหมด"],...Object.entries(TYP).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-d="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+const drender=()=>{const q=document.getElementById('dq').value.trim();let last="",h="",n=0;
+DOCS.forEach((d,i)=>{if(dmode!=="all"&&d[1]!==dmode)return;if(q&&!(d[2]+' '+d[0]+' '+(GRP[d[0]]||'')).includes(q))return;
+if(d[0]!==last){last=d[0];h+=`<div class="dgrp">${d[0]==="คู่มือ"?'':esc(d[0])+' '}${esc(GRP[d[0]]||'')}</div>`}
+h+=`<button type="button" class="dbtn" data-i="${i}" aria-current="${i===dcur}"><span class="tag" style="--tc:${TYP[d[1]][1]}">${esc(TYP[d[1]][0])}</span><span class="dt">${esc(d[2])}</span></button>`;n++});
+document.getElementById('dlist').innerHTML=h||'<p class="empty" style="display:block">ไม่พบสื่อที่ค้นหา</p>'};
+const dopen=i=>{dcur=i;const d=DOCS[i];document.getElementById('dfr').src=durl(d);document.getElementById('dtitle').textContent=d[4]==="u"?d[2]:`${d[0]} ${d[2]}`;
+const b=document.getElementById('dbadge');b.textContent=TYP[d[1]][0];b.style.setProperty('--tc',TYP[d[1]][1]);
+document.querySelectorAll('#dlist .dbtn').forEach(x=>x.setAttribute('aria-current',+x.dataset.i===i))};
+document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('.dbtn');if(!b)return;dopen(+b.dataset.i);if(matchMedia('(max-width:820px)').matches)document.getElementById('dview').scrollIntoView({block:'start'})});
+document.getElementById('dq').addEventListener('input',drender);
+document.getElementById('dchips').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;dmode=b.dataset.d;document.querySelectorAll('#dchips button').forEach(x=>x.setAttribute('aria-pressed',x===b));drender()});
+const dvis=()=>[...document.querySelectorAll('#dlist .dbtn')].map(b=>+b.dataset.i);
+document.getElementById('dprev').addEventListener('click',()=>{const l=dvis();if(!l.length)return;const j=l.indexOf(dcur);dopen(l[(j<=0?l.length:j)-1])});
+document.getElementById('dnext').addEventListener('click',()=>{const l=dvis();if(!l.length)return;const j=l.indexOf(dcur);dopen(l[(j+1)%l.length])});
+const fb=document.getElementById('dfull'),dv=document.getElementById('dview');
+fb.addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else if(dv.requestFullscreen){dv.requestFullscreen().catch(()=>{fb.textContent='เต็มจอไม่ได้ในหน้าต่างนี้'})}});
+document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'ออกจากเต็มจอ':'ขยายเต็มจอ'});
+drender();dopen(0);
 const filt=()=>{const q=(document.getElementById('q').value||'').trim();let n=0;document.querySelectorAll('#lib .sbtn').forEach(c=>{const ok=(!q||c.dataset.title.includes(q))&&(mode==="all"||c.dataset.royal==="1");c.hidden=!ok;if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'};
 document.getElementById('q').addEventListener('input',filt);
 document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()}));
