@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทเพลงความภาคภูมิใจ 2.1.1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+/* VOICE: สดใส เป็นกันเอง แต่ยังเป็นสื่อวิชาการสำหรับวิทยากรลูกเสือ
+   IDEA: สมุดคู่มือค่ายลูกเสือ แต่ละรายวิชาเป็นแถบสีประจำหมู่
+   PICTURE: ธงสามสีกับผ้าผูกคอลูกเสือในหัวเรื่อง และการ์ดวีดิทัศน์ที่เล่นได้ในหน้า
+   COLOUR and TYPE: เหลืองลูกเสือ น้ำเงิน แดง และสีประจำรายวิชา 9 สี / Mitr + Sarabun
+   LAYOUT: หัวเรื่องเต็มจอ แถบนำทางรายวิชา แต่ละรายวิชาเป็นบล็อกสีพร้อมขั้นตอนเรียงลำดับ */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF0,#141A2E);--ink:light-dark(#1B2340,#F3F1EA);--soft:light-dark(#4B5470,#B9C0D6);--card:light-dark(#FFFFFF,#1E2640);--line:light-dark(#EDE4CC,#2E3858);--blue:#1D4ED8;--red:#E23744;--yellow:#FFC62E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Sarabun',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Mitr',Tahoma,sans-serif;font-weight:500;line-height:1.25;margin:0;text-wrap:balance}
+a{color:inherit}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:#1D4ED8;border-bottom:14px solid #FFC62E;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:56px;padding-bottom:40px}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:600;line-height:1.1}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:20px;font-family:'Mitr';font-size:17px;color:#FFE08A}
+.logo{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;box-shadow:0 6px 0 #0F2E8C;flex:none}
+.hero p.lead{font-size:19px;color:#E3EAFF;margin:18px 0 26px;max-width:36em}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:#fff;color:#1B2340;border-radius:18px;padding:12px 20px;box-shadow:0 6px 0 #0F2E8C}
+.stat b{font-family:'Mitr';font-size:30px;display:block;line-height:1.1;color:#E23744}
+.stat span{font-size:14px;color:#4B5470}
+.art{width:100%;height:auto;max-height:400px}
+.navbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;font-family:'Mitr';font-size:15px;padding:8px 16px;border-radius:999px;background:var(--c);color:var(--t,#fff);min-height:40px;display:flex;align-items:center}
+.nav a:focus-visible,button:focus-visible,.poster:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.note-embed{margin:22px auto 0;max-width:1240px;padding:0 max(4vw,16px)}
+.note-embed p{margin:0;background:light-dark(#FFF1C7,#3A3216);border:2px dashed #E2A800;border-radius:14px;padding:12px 18px;font-size:15px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.ov{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:16px 18px;border:2px solid var(--line);border-top:8px solid var(--c);transition:transform .2s}
+.ov:hover{transform:translateY(-4px)}
+.ov .k{font-family:'Mitr';color:var(--c2,var(--c));font-size:15px}
+.ov h4{font-size:17px;margin:4px 0 6px}
+.ov small{color:var(--soft)}
+.band{padding:clamp(28px,4vw,56px) 0}
+.subj{margin-top:28px}
+.shead{background:var(--c);color:var(--t,#fff);border-radius:28px 28px 0 0;padding:28px clamp(20px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center}
+.shead .code{font-family:'Mitr';font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1;opacity:.95}
+.shead h2{font-size:clamp(24px,3vw,36px)}
+.chip{font-family:'Mitr';background:rgba(255,255,255,.92);color:#1B2340;border-radius:999px;padding:6px 16px;font-size:15px;white-space:nowrap}
+.sbody{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 28px 28px;padding:clamp(20px,3vw,40px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.box{background:light-dark(color-mix(in srgb,var(--c) 9%,#fff),color-mix(in srgb,var(--c) 16%,#1E2640));border-radius:18px;padding:18px 22px}
+.box h3{font-size:19px;margin-bottom:8px;color:var(--c2,var(--c))}
+.box ul{margin:0;padding-left:22px}.box li{margin:3px 0}
+.sect{font-family:'Mitr';font-size:22px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.sect::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.steps .n{width:52px;height:52px;border-radius:16px;background:var(--c);color:var(--t,#fff);font-family:'Mitr';font-size:20px;display:flex;align-items:center;justify-content:center}
+.steps h4{font-size:18px;margin:4px 0 2px}
+.steps p{margin:0;color:var(--soft)}
+.part{font-family:'Mitr';display:inline-block;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 12px;font-size:15px;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--c);color:var(--t,#fff);font-family:'Mitr';font-weight:500;text-align:left;padding:10px 14px}
+td{padding:10px 14px;border-bottom:2px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.vid{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;aspect-ratio:16/9;background:#000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-decoration:none;color:#fff;background:var(--g);cursor:pointer}
+.poster .no{font-family:'Mitr';font-size:44px;font-weight:600;line-height:1;opacity:.9}
+.poster .play{position:absolute;right:16px;bottom:14px;width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s}
+.poster:hover .play{transform:scale(1.1)}
+.poster .dur{font-family:'Mitr';font-size:14px;background:rgba(0,0,0,.28);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.vinfo{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.vinfo h4{font-size:18px;display:flex;gap:10px;align-items:center}
+.sno{flex:none;background:var(--g);color:#fff;font-family:'Mitr';font-size:15px;border-radius:10px;padding:2px 10px}
+.vinfo .meta{font-size:14px;color:var(--soft)}
+.vinfo a.out{font-size:14px;font-weight:600;color:var(--blue);margin-top:auto}
+:root[data-theme=dark] .vinfo a.out{color:#8FB0FF}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;align-items:center}
+.tools input{font:16px 'Sarabun';padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:min(320px,100%)}
+.tools button{font:15px 'Mitr';border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--c);color:var(--t,#fff)}
+.empty{color:var(--soft);display:none;padding:12px}
+.player{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+.plist{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow-y:auto;padding:6px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
+.sbtn{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;min-height:56px}
+.sbtn:hover{background:light-dark(#FFF1E6,#26304F)}
+.sbtn[aria-current=true]{background:light-dark(#FFE7E9,#3A2430);border-color:var(--c)}
+.sbtn:focus-visible,.pnav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.st b{display:block;font-family:'Mitr';font-weight:500;font-size:16px;line-height:1.3}
+.st small{color:var(--soft);font-size:13px}
+.stage{position:sticky;top:84px;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.stage .screen{border-radius:0}
+.now{display:flex;gap:14px;align-items:center;padding:16px 20px 6px}
+.now .sno{font-size:20px;padding:6px 14px}
+.now h4{font-size:24px}.now p{margin:0;color:var(--soft)}
+.pnav{display:flex;gap:10px;padding:10px 20px 18px;flex-wrap:wrap}
+.pnav button{font:15px 'Mitr';border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+.pnav button:hover{background:var(--c);color:#fff}
+@media(max-width:820px){.player{grid-template-columns:1fr}.stage{position:static;order:-1}.plist{max-height:420px}}
+.linkcard{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:16px;padding:14px 18px;margin-top:12px}
+.linkcard b{font-family:'Mitr';font-weight:500}
+.linkcard small{display:block;color:var(--soft)}
+footer{background:#1D4ED8;color:#E3EAFF;text-align:center;padding:28px 16px;font-size:15px;margin-top:40px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-height:240px}.two{grid-template-columns:1fr}.shead{grid-template-columns:1fr;gap:8px}.shead .chip{justify-self:start}}
+@media(max-width:600px){table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ov,.poster .play{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="brand"><img class="logo" src="https://scout.nma6.go.th/wp-content/uploads/2025/03/image.png" alt="ตราลูกเสือ" width="96" height="96" onerror="this.remove()"><span>หลักสูตรลูกเสือจิตอาสาพระราชทาน</span></div>
+<h1>รายวิชาย่อยที่ 2.1.1 บทเพลงแห่งความภาคภูมิใจในความเป็นไทย</h1>
+<p class="lead">สื่อประกอบการบรรยายสำหรับวิทยากร เรียงตามขั้นตอนการฝึกอบรมในหลักสูตร พร้อมคลังวีดิทัศน์บทเพลง 23 เพลงที่กดเล่นได้ในหน้าเดียว</p>
+<div class="stats">
+<div class="stat"><b>60</b><span>นาที</span></div>
+<div class="stat"><b>3</b><span>วัตถุประสงค์</span></div>
+<div class="stat"><b>23</b><span>บทเพลงพร้อมวีดิทัศน์</span></div>
+</div>
+</div>
+<svg class="art" viewBox="0 0 420 360" role="img" aria-label="ธงไตรรงค์และผ้าผูกคอลูกเสือ">
+<ellipse cx="210" cy="340" rx="170" ry="14" fill="#0F2E8C" opacity=".35"/>
+<rect x="96" y="40" width="10" height="300" rx="5" fill="#F3F1EA"/>
+<circle cx="101" cy="36" r="10" fill="#FFC62E"/>
+<g>
+<path d="M106 54 C170 34 230 74 330 50 L330 190 C230 214 170 174 106 194 Z" fill="#E23744"/>
+<path d="M106 77 C170 57 230 97 330 73 L330 167 C230 191 170 151 106 171 Z" fill="#FFFFFF"/>
+<path d="M106 101 C170 81 230 121 330 97 L330 144 C230 168 170 128 106 148 Z" fill="#1E3A8A"/>
+</g>
+<path d="M190 226 L330 226 L260 330 Z" fill="#FFC62E" stroke="#0F2E8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M190 226 L330 226 L316 246 L204 246 Z" fill="#E23744"/>
+<circle cx="260" cy="268" r="17" fill="#1D4ED8" stroke="#fff" stroke-width="4"/>
+<path d="M252 268 l6 6 l10 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+</header>
+<nav class="navbar" aria-label="หัวข้อ"><div class="nav" id="nav"></div></nav>
+<div class="note-embed" id="embedNote" hidden><p>หน้าต่างพรีวิวนี้ไม่อนุญาตให้ฝังวีดิทัศน์จากเว็บไซต์อื่น วีดิทัศน์จะเล่นในหน้าได้เมื่อนำไฟล์ HTML นี้ไปเผยแพร่บนเว็บไซต์ของหน่วยงาน</p></div>
+<main class="wrap" style="padding-bottom:8px">
+<div id="subjects"></div>
+</main>
+<footer>สื่อประกอบการบรรยาย รายวิชาย่อยที่ 2.1.1 หลักสูตรลูกเสือจิตอาสาพระราชทาน เนื้อหาเรียบเรียงจากเอกสารหลักสูตร</footer>
+<script>
+{
+const songs=[
+["แผ่นดินของเรา","เพลงพระราชนิพนธ์","4.48","yt","bvO1Jp675bA"],["เราสู้","เพลงพระราชนิพนธ์","2.52","yt","LikKLbHEl8o"],["ความฝันอันสูงสุด","เพลงพระราชนิพนธ์","4.17","yt","ks10rLDb-wY"],["ยิ้มสู้","เพลงพระราชนิพนธ์","4.32","yt","R0pThzN26f4"],["สุดแผ่นดิน","บทเพลงความภาคภูมิใจ","4.36","yt","_UfXur9FyaU"],["รักเมืองไทย","บทเพลงความภาคภูมิใจ","2.52","yt","71VeiVKSfUE"],["ต้นตระกูลไทย","บทเพลงความภาคภูมิใจ","4.35","yt","CL3a3-uBZac"],["ศึกบางระจัน","บทเพลงความภาคภูมิใจ","2.54","yt","tNeGfmjlov0"],["ในน้ำมีปลาในนามีข้าว","บทเพลงความภาคภูมิใจ","2.25","yt","KGqbh2Ymo0M"],["รักกันไว้เถิด","บทเพลงความภาคภูมิใจ","5.27","yt","g8CGwLFyC7M"],["คนดี ไม่มีวันตาย","บทเพลงความภาคภูมิใจ","3.34","yt","lxz_rFPZjqM"],["รักเธอประเทศไทย","บทเพลงความภาคภูมิใจ","4.08","yt","K_-ZiU34klE"],["ตามรอยพ่อ","บทเพลงความภาคภูมิใจ","4.22","gd","14NR9kaE_byaRxCxnTidWRv7SEMJj5SI4"],["พลเมืองเป็นใหญ่","สำนักงาน กกต.","4.48","yt","YGHRtB3V9g0",117],["ดุจบิดามารดร","เพลงพระราชนิพนธ์","2.45","yt","LjEh4NpXfI0"],["ใต้ร่มธงไทย","พิพิธภัณฑ์ธงชาติไทย","1.50","yt","opmokAGfJZw"],["บ้านเกิดเมืองนอน","บทเพลงความภาคภูมิใจ","3.05","yt","IIokjzl2qT0"],["อยู่อย่างจงรัก ตายอย่างภักดี","บทเพลงความภาคภูมิใจ","4.13","yt","4d2h1aqtW8s"],["สดุดีจอมราชา","เพลงเทิดพระเกียรติ","2.28","yt","0zwl2hiiP6s"],["เพลงเทิดพระเกียรติ รัชกาลที่ 10","ฉบับหนังตะลุง","4.30","yt","RY3Q4vBYylo"],["ราชาทรงพระเจริญ","เพลงเทิดพระเกียรติ","4.19","yt","kem9KJi1nV4"],["เพลงถวายพระพร รัชกาลที่ 10","เพลงเทิดพระเกียรติ","3.36","yt","oDYJJIGC_Tk"],["อิ่มอุ่น","บทเพลงความภาคภูมิใจ","5.13","yt","XuK7XMdSo6s"]];
+const grads=["linear-gradient(135deg,#E23744,#FF8A3D)","linear-gradient(135deg,#1D4ED8,#3BB2F6)","linear-gradient(135deg,#0E9F6E,#7BD389)","linear-gradient(135deg,#F59E0B,#F43F5E)","linear-gradient(135deg,#0891B2,#22D3EE)","linear-gradient(135deg,#DB2777,#F97316)"];
+const S=[
+{code:"2.1.1",c:"#E23744",title:"บทเพลงแห่งความภาคภูมิใจในความเป็นไทย",time:60,
+scope:["บทเพลงแห่งความภาคภูมิใจในความเป็นไทย"],
+obj:["ร้องบทเพลงแห่งความภาคภูมิใจในความเป็นไทยได้","บอกประโยชน์ของเพลงแห่งความภาคภูมิใจในความเป็นไทยได้","ระบุความสำคัญของเพลงแห่งความภาคภูมิใจในความเป็นไทยได้"],
+steps:[["1","ขั้นนำเข้าสู่บทเรียน","บรรยายนำ แจ้งวัตถุประสงค์"],["2.1","ชมวีดิทัศน์บทเพลง 4 เพลง","เลือกเพลงตามอัธยาศัยจากคลังบทเพลงด้านล่าง"],["2.2","แบ่งลูกเสือเป็นหมู่",""],["2.3","มอบภารกิจหมู่ละ 1 เพลง ไม่ซ้ำกัน","ประชุมหมู่ออกแบบการแสดงรีวิวประกอบเพลงแห่งความภาคภูมิใจในความเป็นไทย"],["2.4","หมู่อาสาสมัครแสดงรีวิว","ออกมาแสดงรีวิวประกอบเพลงที่หมู่เลือก"],["3","ภารกิจกิจกรรม","แบ่งภารกิจเป็น 4 ครั้งตามรูปแบบการฝึกอบรม ตามตารางด้านล่าง"]],
+extra:`<h3 class="sect" id="t-mission">ขั้นที่ 3 ภารกิจกิจกรรม 4 ครั้ง</h3><div class="scroll"><table><tr><th>ครั้งที่</th><th>หลักสูตร 3 วัน 2 คืน</th><th>หลักสูตร 4 วัน</th></tr><tr><td>ครั้งที่ 1</td><td>วันที่ 1 มอบหมายหมู่เตรียมบทบาทสมมุติ เลือก 1 เพลง นำเสนอแบบ Gang Show แสดงคืนวันที่ 2</td><td>วันที่ 1 มอบหมายเช่นเดียวกัน แสดง Gang Show ในวันที่ 4</td></tr><tr><td>ครั้งที่ 2</td><td>วันที่ 1 ร่วมฟังและขับร้อง 8 ถึง 10 เพลง</td><td>วันที่ 2 ร่วมฟังและขับร้อง 3 ถึง 4 เพลง</td></tr><tr><td>ครั้งที่ 3</td><td>วันที่ 2 ร่วมฟังและขับร้อง 3 ถึง 4 เพลง</td><td>วันที่ 2 ร่วมฟังและขับร้อง 10 ถึง 12 เพลง</td></tr><tr><td>ภาคสรุป</td><td>วันที่ 3 ร่วมฟังและขับร้อง 3 ถึง 4 เพลง</td><td>วันที่ 3 ร่วมฟังและขับร้อง 3 ถึง 4 เพลง</td></tr></table></div><p style="color:var(--soft)">การตัดสินผลงาน Gang Show ใช้ผลการลงคะแนนจากหมู่ จากนั้นวิทยากรสรุป อภิปราย ซักถาม</p>`,
+media:["วีดิทัศน์บทเพลงแห่งความภาคภูมิใจในความเป็นไทย","โทรศัพท์เคลื่อนที่ และเครื่องคอมพิวเตอร์","เครื่องรับโทรทัศน์ หรือโปรเจคเตอร์และจอ","ชุดเครื่องเสียงและลำโพง"],
+evalv:["สังเกตการมีส่วนร่วมของลูกเสือ","การนำเสนอผลงานหมู่","การแสดงบทบาทสมมุติ Gang Show"],library:true}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const embedOK=true;
+if(/claude|anthropic/i.test(location.hostname))document.getElementById('embedNote').hidden=false;
+const vars=s=>`--c:${s.c};${s.t?`--t:${s.t};`:''}${s.c2?`--c2:${s.c2};`:''}`;
+const url=v=>v[3]==="yt"?`https://www.youtube.com/watch?v=${v[4]}${v[5]?`&t=${v[5]}s`:''}`:`https://drive.google.com/file/d/${v[4]}/view`;
+const play=`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#1B2340"/></svg>`;
+const src=v=>v[3]==="yt"?`https://www.youtube.com/embed/${v[4]}${v[5]?`?start=${v[5]}`:''}`:`https://drive.google.com/file/d/${v[4]}/preview`;
+const card=i=>{const v=songs[i];
+return `<article class="vid" data-title="${esc(v[0]+' '+v[1])}" data-royal="${v[1].includes('พระราชนิพนธ์')?1:0}"><div class="screen"><iframe width="560" height="315" src="${esc(src(v))}" title="${esc(v[0])}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><div class="vinfo"><h4><span class="sno" style="--g:${grads[i%grads.length]}">${String(i+1).padStart(2,'0')}</span>${esc(v[0])}</h4><span class="meta">${esc(v[1])} ความยาว ${v[2]} นาที</span></div></article>`};
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const steps=a=>`<ol class="steps">${a.map(s=>s[0]==="P"?`<li style="display:block"><span class="part">${esc(s[1])}</span></li>`:`<li><span class="n">${s[0]}</span><div><h4>${esc(s[1])}</h4>${s[2]?`<p>${esc(s[2])}</p>`:''}</div></li>`).join('')}</ol>`;
+document.getElementById('nav').innerHTML=[['t-obj','วัตถุประสงค์'],['t-steps','ขั้นตอนการจัดกิจกรรม'],['t-mission','ภารกิจ 4 ครั้ง'],['t-lib','คลังบทเพลง 23 เพลง'],['t-eval','สื่อและการประเมินผล']].map((x,k)=>`<a href="#${x[0]}" style="--c:${['#E23744','#1D4ED8','#0E9F6E','#EA580C','#DB2777'][k]}">${x[1]}</a>`).join('');
+document.getElementById('subjects').innerHTML=S.map((s,i)=>`<section class="subj" id="s${i+1}" style="${vars(s)}">
+<div class="shead"><span class="code">${s.code}</span><h2>${esc(s.title)}</h2><span class="chip">${s.time} นาที</span></div>
+<div class="sbody">
+<div class="two" id="t-obj"><div class="box"><h3>ขอบข่ายวิชา</h3>${list(s.scope)}</div><div class="box"><h3>วัตถุประสงค์</h3>${list(s.obj)}</div></div>
+<h3 class="sect" id="t-steps">ขั้นตอนการจัดกิจกรรม</h3>${steps(s.steps)}
+${s.extra||''}
+${s.videos?`<h3 class="sect">วีดิทัศน์ประกอบรายวิชา</h3><div class="vgrid">${s.videos.map(card).join('')}</div>`:''}
+${s.links?`<h3 class="sect">ลิงก์สื่อประกอบรายวิชา</h3>${s.links.map(l=>`<a class="linkcard" href="${esc(l[2])}" target="_blank" rel="noopener"><span><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span></a>`).join('')}`:''}
+${s.library?`<h3 class="sect" id="t-lib">คลังบทเพลงแห่งความภาคภูมิใจในความเป็นไทย 23 เพลง</h3><div class="tools"><input id="q" type="search" placeholder="ค้นหาชื่อเพลง" aria-label="ค้นหาชื่อเพลง"><button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-f="royal" aria-pressed="false">เพลงพระราชนิพนธ์</button></div><div class="player"><div class="plist" id="lib" role="list">${songs.map((v,k)=>`<button type="button" class="sbtn" role="listitem" data-i="${k}" data-title="${esc(v[0]+' '+v[1])}" data-royal="${v[1].includes('พระราชนิพนธ์')?1:0}" aria-current="${k===0}"><span class="sno" style="--g:${grads[k%grads.length]}">${String(k+1).padStart(2,'0')}</span><span class="st"><b>${esc(v[0])}</b><small>${esc(v[1])} ${v[2]} นาที</small></span></button>`).join('')}<p class="empty" id="empty">ไม่พบเพลงที่ค้นหา</p></div><div class="stage"><div class="screen"><iframe id="pv" width="560" height="315" src="${esc(src(songs[0]))}" title="${esc(songs[0][0])}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="now"><span class="sno" id="pn" style="--g:${grads[0]}">01</span><div><h4 id="pt">${esc(songs[0][0])}</h4><p id="pm">${esc(songs[0][1])} ความยาว ${songs[0][2]} นาที</p></div></div><div class="pnav"><button type="button" id="prev">เพลงก่อนหน้า</button><button type="button" id="next">เพลงถัดไป</button></div></div></div>`:''}
+<h3 class="sect" id="t-eval">สื่อการฝึกอบรมและการประเมินผล</h3>
+<div class="two"><div class="box"><h3>สื่อการฝึกอบรม</h3>${list(s.media)}</div><div class="box"><h3>การประเมินผล</h3>${list(s.evalv)}</div></div>
+</div></section>`).join('');
+const pick=(k,auto)=>{const v=songs[k];const f=document.getElementById('pv');f.src=src(v)+(auto?(src(v).includes('?')?'&':'?')+'autoplay=1':'');f.title=v[0];
+document.getElementById('pt').textContent=v[0];document.getElementById('pm').textContent=`${v[1]} ความยาว ${v[2]} นาที`;const n=document.getElementById('pn');n.textContent=String(k+1).padStart(2,'0');n.style.setProperty('--g',grads[k%grads.length]);
+document.querySelectorAll('#lib .sbtn').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===k));cur=k;
+if(matchMedia('(max-width:820px)').matches)document.querySelector('.stage').scrollIntoView({block:'start'})};
+let cur=0;
+document.getElementById('lib').addEventListener('click',e=>{const b=e.target.closest('.sbtn');if(b)pick(+b.dataset.i,true)});
+const vis=()=>[...document.querySelectorAll('#lib .sbtn')].filter(b=>!b.hidden).map(b=>+b.dataset.i);
+document.getElementById('prev').addEventListener('click',()=>{const l=vis();if(!l.length)return;const j=l.indexOf(cur);pick(l[(j<=0?l.length:j)-1],true)});
+document.getElementById('next').addEventListener('click',()=>{const l=vis();if(!l.length)return;const j=l.indexOf(cur);pick(l[(j+1)%l.length],true)});
+let mode="all";
+const filt=()=>{const q=(document.getElementById('q').value||'').trim();let n=0;document.querySelectorAll('#lib .sbtn').forEach(c=>{const ok=(!q||c.dataset.title.includes(q))&&(mode==="all"||c.dataset.royal==="1");c.hidden=!ok;if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'};
+document.getElementById('q').addEventListener('input',filt);
+document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()}));
+}
+</script>
+</body>
+</html>
