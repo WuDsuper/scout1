@@ -86,6 +86,35 @@ td{padding:10px 14px;border-bottom:2px solid var(--line);vertical-align:top}
 .tools button{font:15px 'Mitr';border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--c);color:var(--t,#fff)}
 .empty{color:var(--soft);display:none;padding:12px}
+.gintro{color:var(--soft);margin:-4px 0 16px;max-width:70ch}
+.game{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:28px;align-items:start;background:light-dark(#FFF6DA,#2A2A1E);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.wheelbox{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto}
+#wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(27,35,64,.25))}
+.pointer{position:absolute;left:50%;top:-6px;width:40px;height:48px;transform:translateX(-50%);z-index:2}
+.spinbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:#E23744;color:#fff;font:600 clamp(16px,2.6vw,24px) 'Mitr';cursor:pointer;box-shadow:0 6px 0 #9F1C27}
+.spinbtn:disabled{background:#9AA3B8;box-shadow:0 6px 0 #6B7489;cursor:not-allowed}
+.spinbtn:focus-visible,.gset button:focus-visible,.gtools button:focus-visible,.gres button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.gset{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gset label{font-family:'Mitr';font-size:18px}
+.gset input{font:18px 'Mitr';width:90px;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.gset button,.gtools button{font:15px 'Mitr';min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #1D4ED8;background:#1D4ED8;color:#fff;cursor:pointer}
+.gtools button{background:transparent;color:var(--ink)}
+.gnow{margin-top:16px;background:var(--card);border-radius:18px;padding:18px 20px;border:3px solid #FFC62E;min-height:112px;display:flex;flex-direction:column;justify-content:center}
+.gnow .gl{font-family:'Mitr';font-size:15px;color:var(--soft)}
+.gnow b{font-family:'Mitr';font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+.gnow.done{border-color:#16A34A}
+.gstat{margin:12px 0 6px;color:var(--soft);font-size:15px}
+.gres{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:360px;overflow-y:auto}
+.gres li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;border-left:8px solid var(--gc)}
+.gres .gg{font-family:'Mitr';font-weight:500;background:var(--gc);color:#fff;border-radius:10px;padding:4px 12px;white-space:nowrap}
+.gres .gs{font-weight:600;line-height:1.35}.gres .gs small{display:block;font-weight:400;color:var(--soft)}
+.gres button{font:14px 'Mitr';border:2px solid var(--gc);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.gres li.new{animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.gtools{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.gmsg{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.game{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.gres li.new{animation:none}}
 .player{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
 .plist{display:flex;flex-direction:column;gap:6px;max-height:620px;overflow-y:auto;padding:6px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
 .sbtn{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;min-height:56px}
@@ -176,7 +205,7 @@ const card=i=>{const v=songs[i];
 return `<article class="vid" data-title="${esc(v[0]+' '+v[1])}" data-royal="${v[1].includes('พระราชนิพนธ์')?1:0}"><div class="screen"><iframe width="560" height="315" src="${esc(src(v))}" title="${esc(v[0])}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><div class="vinfo"><h4><span class="sno" style="--g:${grads[i%grads.length]}">${String(i+1).padStart(2,'0')}</span>${esc(v[0])}</h4><span class="meta">${esc(v[1])} ความยาว ${v[2]} นาที</span></div></article>`};
 const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const steps=a=>`<ol class="steps">${a.map(s=>s[0]==="P"?`<li style="display:block"><span class="part">${esc(s[1])}</span></li>`:`<li><span class="n">${s[0]}</span><div><h4>${esc(s[1])}</h4>${s[2]?`<p>${esc(s[2])}</p>`:''}</div></li>`).join('')}</ol>`;
-document.getElementById('nav').innerHTML=[['t-obj','วัตถุประสงค์'],['t-steps','ขั้นตอนการจัดกิจกรรม'],['t-mission','ภารกิจ 4 ครั้ง'],['t-lib','คลังบทเพลง 23 เพลง'],['t-eval','สื่อและการประเมินผล']].map((x,k)=>`<a href="#${x[0]}" style="--c:${['#E23744','#1D4ED8','#0E9F6E','#EA580C','#DB2777'][k]}">${x[1]}</a>`).join('');
+document.getElementById('nav').innerHTML=[['t-obj','วัตถุประสงค์'],['t-steps','ขั้นตอนการจัดกิจกรรม'],['t-mission','ภารกิจ 4 ครั้ง'],['t-game','เกมสุ่มวงล้อ'],['t-lib','คลังบทเพลง 23 เพลง'],['t-eval','สื่อและการประเมินผล']].map((x,k)=>`<a href="#${x[0]}" style="--c:${['#E23744','#1D4ED8','#0E9F6E','#7C3AED','#EA580C','#DB2777'][k]}">${x[1]}</a>`).join('');
 document.getElementById('subjects').innerHTML=S.map((s,i)=>`<section class="subj" id="s${i+1}" style="${vars(s)}">
 <div class="shead"><span class="code">${s.code}</span><h2>${esc(s.title)}</h2><span class="chip">${s.time} นาที</span></div>
 <div class="sbody">
@@ -185,6 +214,7 @@ document.getElementById('subjects').innerHTML=S.map((s,i)=>`<section class="subj
 ${s.extra||''}
 ${s.videos?`<h3 class="sect">วีดิทัศน์ประกอบรายวิชา</h3><div class="vgrid">${s.videos.map(card).join('')}</div>`:''}
 ${s.links?`<h3 class="sect">ลิงก์สื่อประกอบรายวิชา</h3>${s.links.map(l=>`<a class="linkcard" href="${esc(l[2])}" target="_blank" rel="noopener"><span><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span></a>`).join('')}`:''}
+${s.library?`<h3 class="sect" id="t-game">เกมสุ่มวงล้อ แบ่งเพลงให้แต่ละหมู่</h3><p class="gintro">ระบุจำนวนหมู่ แล้วกดหมุนวงล้อ หมู่ที่ถูกสุ่มจะได้เพลงแบบสุ่มอัตโนมัติ เพลงไม่ซ้ำกัน และหมู่นั้นจะถูกตัดออกจากวงล้อจนครบทุกหมู่</p><div class="game"><div class="wheelbox"><svg class="pointer" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 46 L4 8 A18 18 0 0 1 36 8 Z" fill="#1B2340"/><circle cx="20" cy="16" r="6" fill="#FFC62E"/></svg><canvas id="wheel" width="1040" height="1040" aria-label="วงล้อสุ่มหมู่"></canvas><button type="button" id="spin" class="spinbtn">หมุน</button></div><div class="gpanel"><div class="gset"><label for="gcount">จำนวนหมู่</label><input id="gcount" type="number" min="2" max="23" value="6" inputmode="numeric"><button type="button" id="gstart">เริ่มใหม่</button></div><div class="gnow" id="gnow" aria-live="polite"><span class="gl">พร้อมสุ่ม</span><b>กดปุ่มหมุนกลางวงล้อ</b></div><p class="gstat" id="gstat"></p><ol class="gres" id="gres"></ol><div class="gtools"><button type="button" id="gcopy">คัดลอกผลการสุ่ม</button><span id="gmsg" class="gmsg"></span></div></div></div>`:''}
 ${s.library?`<h3 class="sect" id="t-lib">คลังบทเพลงแห่งความภาคภูมิใจในความเป็นไทย 23 เพลง</h3><div class="tools"><input id="q" type="search" placeholder="ค้นหาชื่อเพลง" aria-label="ค้นหาชื่อเพลง"><button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-f="royal" aria-pressed="false">เพลงพระราชนิพนธ์</button></div><div class="player"><div class="plist" id="lib" role="list">${songs.map((v,k)=>`<button type="button" class="sbtn" role="listitem" data-i="${k}" data-title="${esc(v[0]+' '+v[1])}" data-royal="${v[1].includes('พระราชนิพนธ์')?1:0}" aria-current="${k===0}"><span class="sno" style="--g:${grads[k%grads.length]}">${String(k+1).padStart(2,'0')}</span><span class="st"><b>${esc(v[0])}</b><small>${esc(v[1])} ${v[2]} นาที</small></span></button>`).join('')}<p class="empty" id="empty">ไม่พบเพลงที่ค้นหา</p></div><div class="stage"><div class="screen"><iframe id="pv" width="560" height="315" src="${esc(src(songs[0]))}" title="${esc(songs[0][0])}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="now"><span class="sno" id="pn" style="--g:${grads[0]}">01</span><div><h4 id="pt">${esc(songs[0][0])}</h4><p id="pm">${esc(songs[0][1])} ความยาว ${songs[0][2]} นาที</p></div></div><div class="pnav"><button type="button" id="prev">เพลงก่อนหน้า</button><button type="button" id="next">เพลงถัดไป</button></div></div></div>`:''}
 <h3 class="sect" id="t-eval">สื่อการฝึกอบรมและการประเมินผล</h3>
 <div class="two"><div class="box"><h3>สื่อการฝึกอบรม</h3>${list(s.media)}</div><div class="box"><h3>การประเมินผล</h3>${list(s.evalv)}</div></div>
@@ -199,6 +229,36 @@ const vis=()=>[...document.querySelectorAll('#lib .sbtn')].filter(b=>!b.hidden).
 document.getElementById('prev').addEventListener('click',()=>{const l=vis();if(!l.length)return;const j=l.indexOf(cur);pick(l[(j<=0?l.length:j)-1],true)});
 document.getElementById('next').addEventListener('click',()=>{const l=vis();if(!l.length)return;const j=l.indexOf(cur);pick(l[(j+1)%l.length],true)});
 let mode="all";
+const GC=["#E23744","#1D4ED8","#0E9F6E","#F59E0B","#7C3AED","#EA580C","#0891B2","#DB2777","#16A34A","#4F46E5"];
+const cv=document.getElementById('wheel'),cx=cv.getContext('2d'),spinB=document.getElementById('spin');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let groups=[],remainG=[],remainS=[],results=[],rot=0,busy=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const drawWheel=()=>{const W=cv.width,c=W/2,r=c-12;cx.clearRect(0,0,W,W);const n=remainG.length;
+if(!n){cx.beginPath();cx.arc(c,c,r,0,Math.PI*2);cx.fillStyle="#16A34A";cx.fill();cx.fillStyle="#fff";cx.font="500 56px Mitr, Tahoma";cx.textAlign="center";cx.fillText("ครบทุกหมู่",c,c-150);return}
+const seg=Math.PI*2/n;remainG.forEach((g,i)=>{const a0=rot+i*seg;cx.beginPath();cx.moveTo(c,c);cx.arc(c,c,r,a0,a0+seg);cx.closePath();cx.fillStyle=GC[(g-1)%GC.length];cx.fill();cx.lineWidth=6;cx.strokeStyle="#FFFBF0";cx.stroke();
+cx.save();cx.translate(c,c);cx.rotate(a0+seg/2);cx.textAlign="right";cx.textBaseline="middle";cx.fillStyle="#fff";const fs=Math.max(30,Math.min(60,360/n+20));cx.font=`600 ${fs}px Mitr, Tahoma`;cx.fillText(`หมู่ ${g}`,r-36,0);cx.restore()});
+cx.beginPath();cx.arc(c,c,r,0,Math.PI*2);cx.lineWidth=14;cx.strokeStyle="#1B2340";cx.stroke()};
+const setNow=(l,t,done)=>{const e=document.getElementById('gnow');e.innerHTML=`<span class="gl">${esc(l)}</span><b>${esc(t)}</b>`;e.classList.toggle('done',!!done)};
+const stat=()=>{document.getElementById('gstat').textContent=`สุ่มแล้ว ${results.length} จาก ${groups.length} หมู่ เหลือเพลงให้สุ่ม ${remainS.length} เพลง`;spinB.disabled=busy||!remainG.length};
+const renderRes=()=>{document.getElementById('gres').innerHTML=results.map((x,k)=>`<li class="${k===results.length-1?'new':''}" style="--gc:${GC[(x.g-1)%GC.length]}"><span class="gg">หมู่ ${x.g}</span><span class="gs">${String(x.s+1).padStart(2,'0')} ${esc(songs[x.s][0])}<small>${esc(songs[x.s][1])} ${songs[x.s][2]} นาที</small></span><button type="button" data-s="${x.s}">เล่นเพลงนี้</button></li>`).join('')};
+const startGame=()=>{let n=parseInt(document.getElementById('gcount').value,10);if(!(n>=2))n=2;if(n>songs.length)n=songs.length;document.getElementById('gcount').value=n;
+groups=Array.from({length:n},(_,i)=>i+1);remainG=groups.slice();remainS=shuffle(songs.map((_,i)=>i));results=[];rot=0;busy=false;renderRes();drawWheel();setNow('พร้อมสุ่ม',`วงล้อมี ${n} หมู่ กดปุ่มหมุน`);stat();document.getElementById('gmsg').textContent=''};
+const reel=(final,done)=>{let t=0;const id=setInterval(()=>{setNow('กำลังสุ่มเพลง',songs[remainS[Math.floor(Math.random()*remainS.length)]][0]);if(++t>(reduce?2:16)){clearInterval(id);done()}},80)};
+spinB.addEventListener('click',()=>{if(busy||!remainG.length)return;busy=true;stat();const n=remainG.length,seg=Math.PI*2/n,w=Math.floor(Math.random()*n);
+const target=1.5*Math.PI-(w+0.5)*seg+(Math.random()-.5)*seg*0.6;const delta=((target-rot)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)+Math.PI*2*(reduce?1:6);
+const from=rot,dur=reduce?700:4200,t0=performance.now();setNow('กำลังหมุน','วงล้อกำลังหมุน');
+const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,4);rot=from+delta*e;drawWheel();if(k<1)requestAnimationFrame(step);else{
+const g=remainG[w];setNow(`หมู่ ${g}`,'กำลังสุ่มเพลง');reel(0,()=>{const s=remainS.shift();results.push({g,s});remainG.splice(w,1);rot=rot%(Math.PI*2);busy=false;drawWheel();renderRes();
+setNow(`หมู่ ${g} ได้เพลง`,`${String(s+1).padStart(2,'0')} ${songs[s][0]}`,!remainG.length);stat();if(!remainG.length)document.getElementById('gstat').textContent=`สุ่มครบทั้ง ${groups.length} หมู่แล้ว`})}};
+requestAnimationFrame(step)});
+document.getElementById('gstart').addEventListener('click',startGame);
+document.getElementById('gcount').addEventListener('change',()=>{if(!results.length&&!busy)startGame()});
+document.getElementById('gres').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;pick(+b.dataset.s,true);document.querySelector('.stage').scrollIntoView({block:'start'})});
+document.getElementById('gcopy').addEventListener('click',()=>{const txt=results.map(x=>`หมู่ ${x.g} เพลง ${songs[x.s][0]}`).join('\n');const m=document.getElementById('gmsg');if(!txt){m.textContent='ยังไม่มีผลการสุ่ม';return}
+navigator.clipboard.writeText(txt).then(()=>m.textContent='คัดลอกแล้ว',()=>m.textContent='คัดลอกไม่ได้ในหน้าต่างนี้')});
+if(document.fonts)document.fonts.ready.then(drawWheel);
+startGame();
 const filt=()=>{const q=(document.getElementById('q').value||'').trim();let n=0;document.querySelectorAll('#lib .sbtn').forEach(c=>{const ok=(!q||c.dataset.title.includes(q))&&(mode==="all"||c.dataset.royal==="1");c.hidden=!ok;if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'};
 document.getElementById('q').addEventListener('input',filt);
 document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()}));
