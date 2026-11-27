@@ -106,7 +106,12 @@ td{padding:10px 14px;border-bottom:2px solid var(--line);vertical-align:top}
 .linkcard{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:16px;padding:14px 18px;margin-top:12px}
 .linkcard b{font-family:'Mitr';font-weight:500}
 .linkcard small{display:block;color:var(--soft)}
-footer{background:#1D4ED8;color:#E3EAFF;text-align:center;padding:28px 16px;font-size:15px;margin-top:40px}
+footer{background:#1D4ED8;color:#E3EAFF;text-align:center;padding:36px 16px 28px;font-size:15px;margin-top:40px;border-top:14px solid #FFC62E}
+.credit{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:16px}
+.credit .ck{font-family:'Mitr';font-size:14px;color:#FFE08A}
+.credit b{font-family:'Mitr';font-weight:500;font-size:22px;color:#fff}
+.credit span{font-size:16px}
+.fsub{margin:0;font-size:14px;color:#C3D2FF;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;max-width:720px;margin-inline:auto}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-height:240px}.two{grid-template-columns:1fr}.shead{grid-template-columns:1fr;gap:8px}.shead .chip{justify-self:start}}
 @media(max-width:600px){table{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ov,.poster .play{transition:none}}
@@ -146,7 +151,7 @@ footer{background:#1D4ED8;color:#E3EAFF;text-align:center;padding:28px 16px;font
 <main class="wrap" style="padding-bottom:8px">
 <div id="subjects"></div>
 </main>
-<footer>สื่อประกอบการบรรยาย รายวิชาย่อยที่ 2.1.1 หลักสูตรลูกเสือจิตอาสาพระราชทาน เนื้อหาเรียบเรียงจากเอกสารหลักสูตร</footer>
+<footer><div class="credit"><span class="ck">จัดทำโดย</span><b>นายสรวิศ จันพุ่ม</b><span>ศึกษานิเทศก์ วุฒิทางลูกเสือ A.L.T.</span><span>เจ้าหน้าที่ลูกเสือประจำสำนักงานจังหวัดนครศรีธรรมราช</span></div><p class="fsub">สื่อประกอบการบรรยาย รายวิชาย่อยที่ 2.1.1 หลักสูตรลูกเสือจิตอาสาพระราชทาน เนื้อหาเรียบเรียงจากเอกสารหลักสูตร</p></footer>
 <script>
 {
 const songs=[
